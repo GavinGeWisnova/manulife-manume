@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.log
+install_log.txt
+node_modules/
+.DS_Store
+Thumbs.db

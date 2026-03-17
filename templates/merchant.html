@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>汕头正宗鹅肉店 · 商家版</title>
+<style>
+:root {
+  --bg: #F2F2F2;
+  --white: #FFFFFF;
+  --green: #07C160;
+  --green-light: #E8F8EE;
+  --orange: #FF6B35;
+  --orange-light: #FFF3ED;
+  --red: #E53935;
+  --red-light: #FFEBEE;
+  --text-1: rgba(0,0,0,0.9);
+  --text-2: rgba(0,0,0,0.55);
+  --text-3: rgba(0,0,0,0.3);
+  --divider: #ECECEC;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, 'PingFang SC', 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  background: #1A1A1A;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 44px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 0 3px #333, 0 0 0 6px #1a1a1a, 0 8px 40px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 430px) {
+  .phone-frame { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+}
+
+/* Status Bar */
+.status-bar {
+  height: 44px;
+  padding: 14px 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--white);
+  flex-shrink: 0;
+}
+.status-bar .time { font-size: 15px; font-weight: 600; color: #10141A; width: 54px; }
+.status-bar .icons { display: flex; gap: 5px; align-items: center; }
+
+/* Nav Bar */
+.nav-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--white);
+  flex-shrink: 0;
+  border-bottom: 0.5px solid var(--divider);
+}
+.nav-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.nav-badge {
+  font-size: 12px;
+  background: var(--green);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-link {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Stats Row */
+.stats-row {
+  display: flex;
+  background: var(--white);
+  padding: 16px 8px;
+  gap: 0;
+  flex-shrink: 0;
+}
+.stat-box {
+  flex: 1;
+  text-align: center;
+  border-right: 0.5px solid var(--divider);
+}
+.stat-box:last-child { border-right: none; }
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+.stat-value.green { color: var(--green); }
+.stat-label {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+/* Tab Bar */
+.tab-bar {
+  display: flex;
+  background: var(--white);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  border-bottom: 2.5px solid transparent;
+  position: relative;
+}
+.tab-item.active {
+  color: var(--text-1);
+  border-bottom-color: var(--text-1);
+}
+.tab-dot {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 24px);
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  display: none;
+}
+.tab-dot.show { display: block; }
+
+/* Content Area */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+.content::-webkit-scrollbar { width: 0; }
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+}
+.empty-icon { font-size: 56px; margin-bottom: 16px; }
+.empty-text { font-size: 16px; color: var(--text-3); }
+
+/* Order Card */
+.order-card {
+  background: var(--white);
+  margin: 8px 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border-left: 5px solid var(--green);
+}
+.order-card.new { border-left-color: var(--orange); }
+.order-card.done { border-left-color: var(--text-3); opacity: 0.7; }
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 14px 0;
+}
+.order-tag {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+.order-tag.new { background: var(--orange-light); color: var(--orange); }
+.order-tag.preparing { background: var(--green-light); color: var(--green); }
+.order-tag.done { background: var(--bg); color: var(--text-3); }
+.order-time {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.order-items {
+  padding: 12px 14px;
+}
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.order-item-emoji { font-size: 28px; }
+.order-item-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-1);
+  flex: 1;
+}
+.order-item-qty {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.order-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 14px;
+}
+.order-total {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.order-id {
+  font-size: 12px;
+  color: var(--text-3);
+  font-family: 'SF Mono', 'Menlo', monospace;
+  margin-top: 2px;
+}
+
+.order-btn {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 24px;
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.order-btn:active { opacity: 0.8; transform: scale(0.97); }
+.order-btn.accept {
+  background: var(--orange);
+  color: white;
+}
+.order-btn.complete {
+  background: var(--green);
+  color: white;
+}
+.order-btn.done-btn {
+  background: var(--bg);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+/* Inventory View */
+.inv-card {
+  background: var(--white);
+  margin: 8px 12px;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.inv-emoji { font-size: 36px; }
+.inv-info { flex: 1; }
+.inv-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.inv-price {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+.inv-stock-box {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.inv-stock-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-1);
+  min-width: 40px;
+  text-align: center;
+}
+.inv-stock-num.low { color: var(--orange); }
+.inv-stock-num.out { color: var(--red); }
+.inv-adj-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--divider);
+  background: var(--white);
+  font-size: 22px;
+  color: var(--text-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+.inv-adj-btn:active { background: var(--bg); }
+
+/* New Order Alert Overlay */
+.new-order-alert {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.new-order-alert.show { opacity: 1; pointer-events: auto; }
+
+.alert-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px 24px;
+  width: 320px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.32,0.72,0,1);
+}
+.new-order-alert.show .alert-card { transform: scale(1); }
+.alert-bell { font-size: 52px; margin-bottom: 12px; animation: ring 0.6s ease infinite; }
+@keyframes ring {
+  0%,100% { transform: rotate(0); }
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-15deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-8deg); }
+}
+.alert-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 8px;
+}
+.alert-summary {
+  font-size: 18px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.alert-total {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+.alert-accept-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: 28px;
+  border: none;
+  background: var(--orange);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.alert-accept-btn:active { opacity: 0.85; }
+
+/* Home Indicator */
+.home-indicator {
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12px;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.home-indicator-bar {
+  width: 134px;
+  height: 5px;
+  background: #10141A;
+  border-radius: 100px;
+}
+
+/* Focus */
+button:focus-visible, .tab-item:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Pulse animation for new orders */
+@keyframes pulse-border {
+  0% { box-shadow: 0 0 0 0 rgba(255,107,53,0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255,107,53,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,107,53,0); }
+}
+.order-card.new { animation: pulse-border 1.5s ease infinite; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame" id="app">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="time" id="statusTime">9:41</div>
+    <div class="icons">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="#10141A"><rect x="0" y="7" width="3" height="4" rx="0.5"/><rect x="4.5" y="4" width="3" height="7" rx="0.5"/><rect x="9" y="1" width="3" height="10" rx="0.5"/><rect x="13.5" y="0" width="3" height="11" rx="0.5"/></svg>
+      <svg width="15" height="11" viewBox="0 0 16 12" fill="#10141A"><path d="M8 9.6l-3 3 3-3zm-5-5L1.8 3.4C4 1.3 6.9 0 8 0s4 1.3 6.2 3.4L13 4.6C11.2 2.8 9.7 2 8 2S4.8 2.8 3 4.6zm2.2 2.2L4 5.6C5.2 4.4 6.5 3.6 8 3.6s2.8.8 4 2l-1.2 1.2c-.8-.9-1.7-1.4-2.8-1.4s-2 .5-2.8 1.4z"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2" stroke="#10141A" opacity=".35"/><rect x="22.5" y="3.5" width="1.5" height="4.5" rx=".75" fill="#10141A" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1" fill="#10141A"/></svg>
+    </div>
+  </div>
+
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span class="nav-title">商家版</span>
+      <span class="nav-badge" id="onlineBadge">营业中</span>
+    </div>
+    <div class="nav-right">
+      <a class="nav-link" href="/" aria-label="切换到顾客端">顾客端 →</a>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-value" id="sToday">0</div>
+      <div class="stat-label">今日订单</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value green" id="sRevenue">¥0</div>
+      <div class="stat-label">今日营收</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-value" id="sWaiting">0</div>
+      <div class="stat-label">待处理</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-bar">
+    <div class="tab-item active" id="tabOrders" onclick="switchTab('orders')">
+      订单
+      <div class="tab-dot" id="orderDot"></div>
+    </div>
+    <div class="tab-item" id="tabInventory" onclick="switchTab('inventory')">库存</div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="content">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">☕</div>
+      <div class="empty-text">暂无订单，等客来~</div>
+    </div>
+    <div id="orderList"></div>
+    <div id="inventoryList" style="display:none"></div>
+  </div>
+
+  <!-- Home Indicator -->
+  <div class="home-indicator"><div class="home-indicator-bar"></div></div>
+
+  <!-- New Order Alert -->
+  <div class="new-order-alert" id="newOrderAlert">
+    <div class="alert-card">
+      <div class="alert-bell">🔔</div>
+      <div class="alert-title">新订单来了！</div>
+      <div class="alert-summary" id="alertSummary"></div>
+      <div class="alert-total" id="alertTotal"></div>
+      <button class="alert-accept-btn" id="alertAcceptBtn" onclick="acceptFromAlert()">立即接单</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentTab = 'orders';
+let knownOrderIds = new Set();
+let latestAlertOrderId = null;
+let pollTimer = null;
+
+function updateTime() {
+  const now = new Date();
+  const t = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('statusTime').textContent = t;
+}
+updateTime();
+setInterval(updateTime, 30000);
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('tabOrders').classList.toggle('active', tab === 'orders');
+  document.getElementById('tabInventory').classList.toggle('active', tab === 'inventory');
+  document.getElementById('orderList').style.display = tab === 'orders' ? '' : 'none';
+  document.getElementById('inventoryList').style.display = tab === 'inventory' ? '' : 'none';
+  document.getElementById('emptyState').style.display = 'none';
+  if (tab === 'inventory') loadInventory();
+  else loadOrders();
+}
+
+async function loadOrders() {
+  try {
+    const data = await (await fetch('/api/orders')).json();
+    const orders = data.orders;
+    const list = document.getElementById('orderList');
+    const empty = document.getElementById('emptyState');
+
+    if (!orders.length) {
+      list.innerHTML = '';
+      empty.style.display = currentTab === 'orders' ? '' : 'none';
+      updateStats(orders);
+      return;
+    }
+
+    empty.style.display = 'none';
+    let html = '';
+    for (const o of orders) {
+      const statusClass = o.status === 'confirmed' ? 'new' : o.status === 'preparing' ? '' : 'done';
+      const tagClass = o.status === 'confirmed' ? 'new' : o.status === 'preparing' ? 'preparing' : 'done';
+      const tagText = o.status === 'confirmed' ? '新订单' : o.status === 'preparing' ? '制作中' : '已完成';
+
+      let btnHtml = '';
+      if (o.status === 'confirmed') {
+        btnHtml = `<button class="order-btn accept" onclick="acceptOrder('${o.order_id}')">接单</button>`;
+      } else if (o.status === 'preparing') {
+        btnHtml = `<button class="order-btn complete" onclick="completeOrder('${o.order_id}')">出餐完成</button>`;
+      } else {
+        btnHtml = `<button class="order-btn done-btn">✓ 已完成</button>`;
+      }
+
+      const t = new Date(o.created_at);
+      const timeStr = t.getHours().toString().padStart(2,'0') + ':' + t.getMinutes().toString().padStart(2,'0');
+
+      let itemsHtml = '';
+      for (const item of o.items) {
+        itemsHtml += `
+          <div class="order-item-row">
+            <span class="order-item-emoji">${item.emoji}</span>
+            <span class="order-item-name">${item.name}</span>
+            <span class="order-item-qty">×${item.quantity}</span>
+          </div>`;
+      }
+
+      html += `
+        <div class="order-card ${statusClass}">
+          <div class="order-top">
+            <span class="order-tag ${tagClass}">${tagText}</span>
+            <span class="order-time">${timeStr}</span>
+          </div>
+          <div class="order-items">${itemsHtml}</div>
+          <div class="order-bottom">
+            <div>
+              <div class="order-total">¥${o.total}</div>
+              <div class="order-id">${o.order_id}</div>
+            </div>
+            ${btnHtml}
+          </div>
+        </div>`;
+    }
+    list.innerHTML = html;
+    updateStats(orders);
+    checkNewOrders(orders);
+  } catch (e) { console.error(e); }
+}
+
+function updateStats(orders) {
+  document.getElementById('sToday').textContent = orders.length;
+  const revenue = orders.reduce((s, o) => s + o.total, 0);
+  document.getElementById('sRevenue').textContent = '¥' + revenue;
+  const waiting = orders.filter(o => o.status === 'confirmed').length;
+  document.getElementById('sWaiting').textContent = waiting;
+  document.getElementById('orderDot').classList.toggle('show', waiting > 0);
+}
+
+function checkNewOrders(orders) {
+  for (const o of orders) {
+    if (o.status === 'confirmed' && !knownOrderIds.has(o.order_id)) {
+      knownOrderIds.add(o.order_id);
+      showNewOrderAlert(o);
+      playNotification();
+      break;
+    }
+    knownOrderIds.add(o.order_id);
+  }
+}
+
+function showNewOrderAlert(order) {
+  latestAlertOrderId = order.order_id;
+  const items = order.items.map(i => `${i.emoji} ${i.name} ×${i.quantity}`).join('\n');
+  document.getElementById('alertSummary').innerHTML = items.replace(/\n/g, '<br>');
+  document.getElementById('alertTotal').textContent = '¥' + order.total;
+  document.getElementById('newOrderAlert').classList.add('show');
+}
+
+async function acceptFromAlert() {
+  document.getElementById('newOrderAlert').classList.remove('show');
+  if (latestAlertOrderId) {
+    await acceptOrder(latestAlertOrderId);
+    latestAlertOrderId = null;
+  }
+}
+
+async function acceptOrder(orderId) {
+  try {
+    await fetch(`/api/order/${orderId}/accept`, { method: 'POST' });
+    loadOrders();
+  } catch (e) { console.error(e); }
+}
+
+async function completeOrder(orderId) {
+  try {
+    await fetch(`/api/order/${orderId}/complete`, { method: 'POST' });
+    loadOrders();
+  } catch (e) { console.error(e); }
+}
+
+async function loadInventory() {
+  try {
+    const data = await (await fetch('/api/inventory')).json();
+    const list = document.getElementById('inventoryList');
+    let html = '';
+    for (const item of data.inventory) {
+      const numClass = item.status === 'out' ? 'out' : item.status === 'low' ? 'low' : '';
+      html += `
+        <div class="inv-card">
+          <span class="inv-emoji">${item.emoji}</span>
+          <div class="inv-info">
+            <div class="inv-name">${item.name}</div>
+            <div class="inv-price">¥${item.price}/${item.unit}</div>
+          </div>
+          <div class="inv-stock-box">
+            <button class="inv-adj-btn" onclick="adjustStock('${item.sku_id}', -1)" aria-label="减少库存">−</button>
+            <span class="inv-stock-num ${numClass}">${item.stock}</span>
+            <button class="inv-adj-btn" onclick="adjustStock('${item.sku_id}', 5)" aria-label="增加库存">+</button>
+          </div>
+        </div>`;
+    }
+    list.innerHTML = html;
+  } catch (e) { console.error(e); }
+}
+
+async function adjustStock(skuId, delta) {
+  try {
+    await fetch(`/api/inventory/${skuId}/adjust`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ delta }),
+    });
+    loadInventory();
+  } catch (e) { console.error(e); }
+}
+
+function playNotification() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99];
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.15);
+      osc.stop(ctx.currentTime + i * 0.15 + 0.3);
+    });
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+  } catch (e) {}
+}
+
+loadOrders();
+pollTimer = setInterval(() => {
+  if (currentTab === 'orders') loadOrders();
+}, 3000);
+</script>
+</body>
+</html>
