@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "insurance-mcp": {
+      "url": "http://localhost:8000/mcp",
+      "type": "streamable-http"
+    }
+  }
+}

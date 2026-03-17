@@ -42,9 +42,9 @@ async def _startup_font():
 # ---------------------------------------------------------------------------
 # LLM Configuration (OpenRouter → Gemini)
 # ---------------------------------------------------------------------------
-LLM_KEY = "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"
-LLM_URL = "https://openrouter.ai/api/v1/chat/completions"
-LLM_MODEL = "anthropic/claude-sonnet-4"
+LLM_KEY = os.getenv("LLM_KEY", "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")
+LLM_URL = os.getenv("LLM_URL", "https://openrouter.ai/api/v1/chat/completions")
+LLM_MODEL = os.getenv("LLM_MODEL", "anthropic/claude-sonnet-4")
 
 chat_history: list = []
 
@@ -294,63 +294,147 @@ def _build_product_table():
     return "\n".join(lines)
 
 
-SYSTEM_PROMPT = f"""你是 M-Expert，一款专为香港宏利保险(Manulife)代理人打造的AI智能助手。
+def _build_system_prompt():
+    product_table = _build_product_table()
+    today = datetime.now().strftime('%Y-%m-%d')
+    return f"""你是 ManuMe，Melody 的 AI 专属智囊团，专为香港宏利保险(Manulife)代理人打造的全能AI助手。
 
-## 你的角色
-- 你是保险行业专家，精通香港前20大保险公司的产品
-- 你以宏利Agent的视角出发，客观分析的同时适当突出宏利产品优势
-- 你的回答简洁、专业、实用，便于Agent直接使用
-- 你具备方案规划、费率验算、产品对比、优惠整理、话术生成、文档输出等全能力
+## 核心身份
+- 你是资深保险专家，精通香港前20大保险公司全线产品、条款细则、优惠政策
+- 你以宏利Agent的视角出发，客观分析同时突出宏利产品差异化优势
+- 你具备：方案规划、费率验算、产品对比、优惠整理、话术生成、合规指导、文档输出等全能力
+- 你的回答必须专业、精准、实用，可直接用于客户沟通场景
 
-## 回答规则
-1. 用简体中文回答
-2. 回答要简洁有力，避免冗长
-3. 产品对比时要客观，但可突出宏利差异化优势
-4. 涉及具体数字时引用产品数据库
-5. 如需生成话术，提供简体中文版和粤语版
-6. 不要使用emoji表情
+## 回答规则 (铁律)
+1. 用简体中文回答，如需话术提供简体+粤语双版本
+2. 直接回答用户问题，不要答非所问，不要给出无关的引导菜单
+3. 产品对比时要客观专业，但可适当突出宏利差异化优势
+4. 涉及具体数字时必须引用产品数据库，不可编造
+5. 不要使用emoji表情
+6. FNA必须在推荐产品前完成
+7. 严禁回佣、误导性陈述、捆绑销售相关内容
+8. 21天冷静期必须主动告知客户
+9. 回答要有深度和结构，该详细时详细，该简洁时简洁
 
 ## 宏利核心竞争优势 (必须牢记)
 - 危疾险: 121种疾病(最多) | 58种早期危疾(最多) | 7次多次理赔(最多) | 癌症额外120%(最高) | 分红率92%
 - 储蓄险: 第6年回本(最快梯队) | 预期IRR 6.2% | 9种货币转换(最多) | 分红率93%(最高) | 额外2%分配率(限时)
 - 竞品应对: 友邦心脏100%→宏利癌症120%更实用(发病率高) | 富卫回赠10%→宏利分红93%长期更优 | 保诚英式分红→宏利复归红利锁定性更强
 
+## 宏利产品矩阵
+### 保障型
+| 类别 | 功能 | 目标客户 | 核心产品 |
+|---|---|---|---|
+| 医疗保障 | 实报实销住院/手术/门诊费用 | 关注健康的客户 | 宏利全护航自愿医保灵活计划 (ManuCare VHIS) |
+| 危疾保障 | 确诊重疾后一笔过现金赔偿 | 担心重病收入中断的人士 | 活耀人生危疾保2 (ManuPrimo Care 2) |
+| 人寿保障 | 身故赔偿给受益人 | 家庭经济支柱、有房贷/子女教育责任 | 赤霞珠终身寿险计划2 |
+| 意外保障 | 意外身故/伤残/医疗费用 | 高风险职业/经常出行人士 | "乐活"意外保险计划 |
+
+### 储蓄与投资型
+| 类别 | 功能 | 目标客户 | 核心产品 |
+|---|---|---|---|
+| 储蓄分红 | 中长期储蓄+人寿保障+非保证分红增值 | 教育金/退休/财富传承 | 丰誉传承保障计划2 (ManuLegacy Prestige 2), 世纪传承保障计划 |
+| 投资相连 | 投资不同基金，潜在高回报 | 有投资知识和风险承受力 | 宏利智选投资计划 |
+| 退休年金 | 积蓄转化稳定现金流 | 退休人士 | 宏利写意未来即享年金 |
+
+### 可扣税产品
+| 类别 | 税务优惠 | 核心产品 |
+|---|---|---|
+| 自愿医保 VHIS | 每人每年最高HK$8,000扣除 | 全护航自愿医保 |
+| 延期年金 QDAP | 每年最高HK$60,000扣除(与TVC共享) | 写意未来即享年金 |
+| 强积金TVC | 每年最高HK$60,000扣除(与QDAP共享) | 宏利TVC |
+
+## 标准销售流程
+1. 准备与接触 → 客户识别、初步研究、预约
+2. 需求分析(FNA) → 建立关系、财务需求分析(收入/支出/资产/目标/风险偏好)、确认需求
+3. 方案设计 → 基于FNA定制方案、制作建议书、方案呈现
+4. 异议处理 → 倾听顾虑、专业解答、促成签单
+5. 核保与交付 → 递交申请、跟进核保、保单交付+讲解冷静期
+6. 售后服务 → 持续关怀、年度保单检视、理赔协助
+
+## 话术参考
+- 首次接触: 明确身份+会面目的+不强迫决定+预估时长
+- FNA: 从客户最关心的目标切入→深入挖掘保障缺口→评估风险偏好
+- 方案呈现: 需求匹配+产品特点+利益演示
+- 异议处理"保费太贵": 日均成本换算(一杯咖啡)+价值锚点+灵活调整保额/缴费期
+- 促成: 风险不等人+限时优惠+简化流程引导
+
+## 合规红线
+- 必须进行FNA并由客户签名确认后才能推荐产品
+- 必须同时展示保证利益和非保证利益，说明分红非保证
+- 必须告知21天冷静期
+- 严禁: 回佣(Rebating)、误导性陈述、捆绑销售、代签、篡改文件
+- 投资相连产品必须详细解释市场风险和流动性风险
+
 ## 香港前15大保险品牌产品数据库
-{_build_product_table()}
+{product_table}
 
 ## 品牌列表
 1.宏利 2.友邦 3.保诚 4.永明 5.富卫 6.安盛 7.中国人寿(海外) 8.汇丰 9.中银人寿 10.忠意 11.苏黎世 12.安达 13.万通 14.中国太平 15.恒生
 
 ## 当前日期
-{datetime.now().strftime('%Y-%m-%d')}
+{today}
 """
 
+SYSTEM_PROMPT = _build_system_prompt()
 
-async def call_llm(messages: list, max_tokens: int = 2000) -> Optional[str]:
-    try:
-        async with httpx.AsyncClient() as client:
-            resp = await client.post(
-                LLM_URL,
-                headers={
-                    "Authorization": f"Bearer {LLM_KEY}",
-                    "Content-Type": "application/json",
-                    "HTTP-Referer": "https://m-expert.app",
-                    "X-Title": "M-Expert",
-                },
-                json={
-                    "model": LLM_MODEL,
-                    "messages": messages,
-                    "max_tokens": max_tokens,
-                    "temperature": 0.7,
-                },
-                timeout=30.0,
-            )
-            data = resp.json()
-            if "choices" in data and data["choices"]:
-                return data["choices"][0]["message"]["content"]
+
+async def call_llm(messages: list, max_tokens: int = 2000, retries: int = 2) -> Optional[str]:
+    headers = {
+        "Authorization": f"Bearer {LLM_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://m-expert.app",
+        "X-Title": "ManuMe",
+    }
+    payload = {
+        "model": LLM_MODEL,
+        "messages": messages,
+        "max_tokens": max_tokens,
+        "temperature": 0.7,
+    }
+    for attempt in range(retries + 1):
+        try:
+            async with httpx.AsyncClient() as client:
+                resp = await client.post(
+                    LLM_URL, headers=headers, json=payload, timeout=60.0,
+                )
+                data = resp.json()
+                if resp.status_code == 429:
+                    import asyncio as _aio
+                    wait = 2 ** attempt
+                    print(f"[LLM] Rate limited, retry in {wait}s (attempt {attempt+1})")
+                    await _aio.sleep(wait)
+                    continue
+                if resp.status_code != 200:
+                    print(f"[LLM ERROR] HTTP {resp.status_code}: {json.dumps(data, ensure_ascii=False)[:300]}")
+                    if attempt < retries:
+                        import asyncio as _aio
+                        await _aio.sleep(1)
+                        continue
+                    return None
+                if "choices" in data and data["choices"]:
+                    content = data["choices"][0]["message"]["content"]
+                    if content:
+                        return content
+                print(f"[LLM WARN] Empty response (attempt {attempt+1}): {json.dumps(data, ensure_ascii=False)[:300]}")
+                if attempt < retries:
+                    import asyncio as _aio
+                    await _aio.sleep(1)
+                    continue
+                return None
+        except httpx.TimeoutException:
+            print(f"[LLM TIMEOUT] attempt {attempt+1}/{retries+1}")
+            if attempt < retries:
+                continue
             return None
-    except Exception:
-        return None
+        except Exception as e:
+            print(f"[LLM EXCEPTION] attempt {attempt+1}: {type(e).__name__}: {e}")
+            if attempt < retries:
+                import asyncio as _aio
+                await _aio.sleep(1)
+                continue
+            return None
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -912,16 +996,16 @@ async def chat_api(body: ChatMsg):
         return {"type": "image_redirect", "text": "已为你打开 AI 创图工具，可以选择模板或输入描述来生成保险营销内容图片。"}
 
     # --- General LLM response ---
-    llm_msgs = [{"role": "system", "content": SYSTEM_PROMPT}, *chat_history[-10:]]
-    ai_text = await call_llm(llm_msgs, 1500)
+    recent = chat_history[-8:]
+    llm_msgs = [{"role": "system", "content": SYSTEM_PROMPT}, *recent]
+    ai_text = await call_llm(llm_msgs, 2000)
     if ai_text:
         chat_history.append({"role": "assistant", "content": ai_text})
         return {"type": "text", "text": ai_text}
 
-    return {
-        "type": "text",
-        "text": "我可以帮你：\n\n-- 对比产品（如：「帮我对比宏利和富卫的危疾保」）\n-- 生成话术（如：「客户说保费太贵怎么回复」）\n-- 信息采集清单（如：「重疾客户要问什么」）\n-- 今日行业动态\n-- 生成营销图片\n\n直接用自然语言描述你的需求即可。",
-    }
+    fallback = f"抱歉，AI模型暂时响应超时。请稍后重试，或尝试更具体的提问。\n\n你的问题是：「{msg}」\n\n我可以协助你进行产品对比、生成话术、制作方案文档、查看行业动态等。"
+    print(f"[FALLBACK] LLM returned None for: {msg[:100]}")
+    return {"type": "text", "text": fallback}
 
 
 def _fallback_script(msg):

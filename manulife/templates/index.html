@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Borel&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 {% raw %}<style>
 /*
@@ -103,7 +104,7 @@ button{cursor:pointer}
 .nav-btn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--c-primary);transition:background var(--dur-instant)}
 .nav-btn:active{background:rgba(0,0,0,.06)}
 .nav-btn:active{background:rgba(0,0,0,.08)}
-.nav-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nav-btn:focus-visible{outline:none}
 .nav-btn svg{width:20px;height:20px}
 .nav-btn--sm svg{width:24px;height:24px}
 .nav-btn--dots{color:var(--c-primary)}
@@ -127,14 +128,37 @@ button{cursor:pointer}
 .tab-pill[aria-selected="false"]{background:#ededed;color:var(--c-secondary)}
 .tab-pill:active:not([aria-selected="true"]){background:#e2e2e2}
 .tab-pill:active{opacity:.7}
-.tab-pill:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tab-pill:focus-visible{outline:none}
 
 .convos-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 96px}
-.convo-card{background:var(--surface);border-radius:var(--r);min-height:72px;display:flex;align-items:center;padding:12px 16px;margin-bottom:8px;transition:background var(--dur-instant);cursor:pointer}
-.convo-card:last-child{margin-bottom:0}
-.convo-card:active{background:#f5f5f5}
-.convo-card:active{background:#f0f0f0}
-.convo-card:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.convo-swipe{position:relative;overflow:hidden;border-radius:var(--r);margin-bottom:8px}
+.convo-swipe:last-child{margin-bottom:0}
+.convo-card{background:var(--surface);border-radius:var(--r);min-height:72px;display:flex;align-items:center;padding:12px 16px;transition:transform .3s cubic-bezier(.25,.46,.45,.94);cursor:pointer;position:relative;z-index:1;-webkit-user-select:none;user-select:none}
+.convo-card.swiped{transform:translateX(-136px)}
+.convo-card:active:not(.swiped){background:#f0f0f0}
+.convo-card:focus-visible{outline:none}
+.convo-actions{position:absolute;right:0;top:0;bottom:0;display:flex;align-items:stretch;z-index:0}
+.convo-action{width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:none;padding:0;cursor:pointer;color:#fff;font-size:11px;font-weight:500;letter-spacing:.3px}
+.convo-action svg{width:20px;height:20px}
+.convo-action-fav{background:#3478F6}
+.convo-action-del{background:#FF3B30}
+.convo-action:active{opacity:.8}
+
+.confirm-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.confirm-overlay.open{opacity:1;pointer-events:auto}
+.confirm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.confirm-card{position:relative;background:#fff;border-radius:14px;width:270px;padding:20px 16px 16px;text-align:center;transform:scale(.95);transition:transform .2s ease}
+.confirm-overlay.open .confirm-card{transform:scale(1)}
+.confirm-card h3{font-size:17px;font-weight:600;color:var(--c-primary);margin:0 0 4px;line-height:1.3}
+.confirm-card p{font-size:13px;color:var(--c-secondary);margin:0 0 18px;line-height:1.4}
+.confirm-btns{display:flex;gap:10px}
+.confirm-btns button{flex:1;height:44px;border-radius:10px;font-size:15px;font-weight:500;border:none;cursor:pointer;transition:opacity .15s}
+.confirm-btns button:active{opacity:.7}
+.confirm-btn-cancel{background:#f2f2f7;color:var(--c-primary)}
+.confirm-btn-delete{background:#FF3B30;color:#fff}
+
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:rgba(0,0,0,.78);color:#fff;padding:10px 24px;border-radius:20px;font-size:14px;font-weight:500;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .convo-avatar{width:40px;height:40px;border-radius:var(--r-pill);background:var(--surface-sec);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:12px}
 .convo-avatar svg{width:20px;height:20px;color:var(--c-secondary)}
 .convo-info{flex:1;min-width:0}
@@ -149,7 +173,7 @@ button{cursor:pointer}
 .fab svg{width:24px;height:24px;color:#fff}
 .fab:active{transform:scale(.96);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .fab:active{transform:scale(.97)}
-.fab:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.fab:focus-visible{outline:none}
 
 /* ══════════ VIEW: CHAT ══════════ */
 #v-chat{background:var(--bg)}
@@ -226,7 +250,7 @@ button{cursor:pointer}
 .chat-send{width:40px;height:40px;border-radius:var(--r-pill);background:#f3f4f6;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--dur-fast),color var(--dur-fast),box-shadow var(--dur-fast),transform var(--dur-instant) var(--ease-out-quart);color:#c0c5cd}
 .chat-send.ready{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(74,164,96,.3)}
 .chat-send:active{transform:scale(.97)}
-.chat-send:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chat-send:focus-visible{outline:none}
 .chat-send svg{width:18px;height:18px}
 .chat-disclaimer{text-align:center;font-size:10px;color:rgba(0,0,0,0.2);line-height:15px;padding:6px 0 4px;letter-spacing:.12px;transition:opacity .15s,max-height .15s;max-height:30px;overflow:hidden}
 
@@ -309,7 +333,7 @@ button{cursor:pointer}
 .login-prompt-btn svg{width:16px;height:16px}
 .login-prompt-btn:active{background:#3E8B51}
 .login-prompt-btn:active{transform:scale(.97)}
-.login-prompt-btn:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.login-prompt-btn:focus-visible{outline:none}
 .login-prompt-deco{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:336px;height:336px;opacity:.12;pointer-events:none}
 
 /* Login Form */
@@ -326,7 +350,7 @@ button{cursor:pointer}
 .form-field{margin-bottom:12px}
 .form-label{font-size:12px;font-weight:500;color:var(--c-label);line-height:18px;margin-bottom:4px;display:block}
 .form-input-wrap{display:flex;align-items:center;gap:8px;height:43px;border:1px solid var(--border);border-radius:var(--r);padding:0 13px;transition:border-color var(--dur-fast),box-shadow var(--dur-fast)}
-.form-input-wrap:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(74,164,96,.1)}
+.form-input-wrap:focus-within{border-color:var(--border);box-shadow:none}
 .form-input-wrap.invalid{border-color:var(--danger);box-shadow:0 0 0 3px rgba(239,68,68,.1);animation:inputShake .4s ease-in-out}
 .form-input-wrap svg{width:16px;height:16px;color:var(--c-secondary);flex-shrink:0}
 .form-input{flex:1;height:100%;font-size:14px;color:var(--c-primary);border:none;outline:none;background:none;font-family:inherit}
@@ -338,24 +362,46 @@ button{cursor:pointer}
 .btn-primary{width:100%;height:45px;border-radius:var(--r);background:var(--brand);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:background var(--dur-fast),transform var(--dur-instant) var(--ease-out-quart),opacity var(--dur-fast)}
 .btn-primary:active{background:#3E8B51}
 .btn-primary:active{transform:scale(.98)}
-.btn-primary:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.btn-primary:focus-visible{outline:none}
 .btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .login-footer{display:flex;align-items:center;justify-content:center;gap:0;padding:17px 20px 20px;border-top:1px solid var(--border-light);margin-top:24px}
 .login-footer span{font-size:12px;color:var(--c-secondary)}
 .login-footer-link{font-size:16px;font-weight:500;color:var(--brand-link);letter-spacing:-.31px;padding:0 4px;transition:color var(--dur-instant)}
 .login-footer-link:active{color:#3E8B51}
-.login-footer-link:focus-visible{outline:2px solid var(--brand-link);outline-offset:2px;border-radius:4px}
+.login-footer-link:focus-visible{outline:none}
 
 /* Login Success */
-.login-success{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:86px}
-.login-success-close{position:absolute;top:16px;right:20px}
-.login-success-hello{font-family:var(--ff-brand);font-size:22px;line-height:24px;color:var(--c-primary);text-align:center}
-.login-success-name{font-size:14px;color:var(--c-secondary);text-align:center;margin-top:4px;line-height:20px}
-.login-success-actions{margin-top:auto;padding:0 20px;width:100%}
-.login-success-footer{display:flex;align-items:center;justify-content:center;padding:17px 20px 20px;border-top:1px solid var(--border-light);margin-top:24px;width:100%}
+.login-success{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.login-success-close{position:absolute;top:16px;right:20px;z-index:10}
+.login-success-actions{padding:0 20px;width:100%;position:absolute;bottom:128px;left:0;z-index:2}
+.login-success-actions .btn-primary{height:45px;line-height:45px;padding:0;font-size:15px}
+.login-success-footer{display:flex;align-items:center;justify-content:center;padding:17px 20px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid #f3f4f6;width:100%;position:absolute;bottom:0;left:0;z-index:2;height:76px;box-sizing:border-box}
 .btn-danger-text{font-size:16px;font-weight:500;color:var(--danger);letter-spacing:-.31px;transition:opacity var(--dur-instant)}
-.btn-danger-text:active{opacity:.7}
 .btn-danger-text:active{opacity:.5}
+
+/* Balloon animation scene — class-driven transitions */
+.balloon-scene{position:absolute;inset:0;pointer-events:none;z-index:1}
+.balloon-wrap{position:absolute;left:50%;width:292px;height:314px;transform:translateX(-50%);top:120%;opacity:0;will-change:top,transform,opacity}
+.balloon-img{width:231px;height:261px;transform:rotate(-15.56deg);position:absolute;top:0;left:50%;margin-left:-115px}
+.balloon-confetti{position:absolute;left:-10px;top:15px;width:309px;height:315px;pointer-events:none}
+.balloon-confetti img{width:100%;height:100%;object-fit:contain}
+.balloon-hello{position:absolute;left:50%;transform:translateX(-50%);font-family:var(--ff-brand);font-size:22px;line-height:24px;color:#1e2939;text-align:center;white-space:nowrap;opacity:0;top:120%;will-change:top,opacity}
+.balloon-subtitle{position:absolute;left:50%;transform:translateX(-50%) translateY(12px);font-family:'Ma Shan Zheng','jiangxizhuokai','PingFang SC',sans-serif;font-size:15px;line-height:21px;color:#000;text-align:center;white-space:nowrap;opacity:0;top:44.1%;will-change:opacity,transform;letter-spacing:1px}
+
+/* Phase 1: fly up */
+.balloon-wrap.phase-fly{top:12.2%;opacity:1;transition:top 1.4s cubic-bezier(.22,1,.36,1),opacity 0.6s ease-out}
+.balloon-hello.phase-fly{top:63.4%;opacity:1;transition:top 1.4s cubic-bezier(.22,1,.36,1),opacity 0.5s ease-out 0.2s}
+
+/* Phase 2: gentle float */
+.balloon-wrap.phase-float{animation:balloonFloat 2.8s ease-in-out infinite}
+@keyframes balloonFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-8px)}}
+
+/* Phase 3: balloon exits, hello settles */
+.balloon-wrap.phase-away{top:-8%;opacity:0;transform:translateX(-50%) translateY(-10px);transition:top 1s cubic-bezier(.33,1,.68,1),opacity 0.8s ease-in,transform 0.6s ease-out;animation:none!important}
+.balloon-hello.phase-settle{top:18.6%;transition:top 1s cubic-bezier(.33,1,.68,1)}
+
+/* Phase 4: subtitle fades in */
+.balloon-subtitle.phase-show{opacity:1;transform:translateX(-50%) translateY(0);transition:opacity 0.9s cubic-bezier(.33,1,.68,1),transform 0.9s cubic-bezier(.33,1,.68,1)}
 
 /* ══════════ ANIMATIONS ══════════ */
 @keyframes fadeSlideUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -365,8 +411,10 @@ button{cursor:pointer}
 .deco-flow ellipse{stroke-opacity:.3;animation:decoRipple 4.5s ease-in-out infinite}
 
 /* ══════════ FOCUS & A11Y ══════════ */
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-[role="tab"]:focus-visible{outline-offset:0;border-radius:var(--r-pill)}
+:focus-visible{outline:none}
+:focus{outline:none}
+input:focus,textarea:focus{outline:none;box-shadow:none;border-color:inherit}
+[role="tab"]:focus-visible{outline:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* ══════════ PULSE TAG ══════════ */
@@ -501,6 +549,20 @@ button{cursor:pointer}
   </div>
 </div>
 
+<!-- ════════════ DELETE CONFIRM DIALOG ════════════ -->
+<div class="confirm-overlay" id="confirmDelete">
+  <div class="confirm-backdrop" onclick="closeConfirm()"></div>
+  <div class="confirm-card">
+    <h3>确定要删除吗？</h3>
+    <p>此操作无法撤销</p>
+    <div class="confirm-btns">
+      <button class="confirm-btn-cancel" onclick="closeConfirm()">取消</button>
+      <button class="confirm-btn-delete" id="confirmDeleteBtn" onclick="confirmDeleteConvo()">删除</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
 <!-- ════════════ LOGIN PROMPT OVERLAY ════════════ -->
 <div id="ol-login-prompt" class="overlay" role="dialog" aria-modal="true" aria-label="登录引导" inert>
   <div class="overlay-backdrop" onclick="closeOverlay('ol-login-prompt')"></div>
@@ -567,12 +629,16 @@ button{cursor:pointer}
 <div id="ol-login-success" class="overlay" role="dialog" aria-modal="true" aria-label="登录成功" inert>
   <div class="overlay-backdrop"></div>
   <div class="overlay-panel">
-    <div id="confettiBox" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5"></div>
     <button class="login-close login-success-close" onclick="closeLoginSuccess()" aria-label="关闭"><i data-lucide="x"></i></button>
     <div class="login-success">
-      <div class="login-success-hello">hello</div>
-      <div class="login-success-name" id="successName">Melody</div>
-      <div style="flex:1"></div>
+      <div class="balloon-scene" id="balloonScene">
+        <div class="balloon-wrap" id="balloonWrap">
+          <div class="balloon-confetti"><img src="/static/img/confetti.svg" alt=""></div>
+          <img class="balloon-img" src="/static/img/balloons.svg" alt="">
+        </div>
+        <div class="balloon-hello" id="balloonHello">hello</div>
+        <div class="balloon-subtitle" id="balloonSubtitle">别怕，我在。</div>
+      </div>
       <div class="login-success-actions">
         <button class="btn-primary" onclick="closeLoginSuccess()">好运</button>
       </div>
@@ -696,35 +762,207 @@ setTimeout(function() {
 }, 2200);
 
 /* ══════════ CONVERSATIONS ══════════ */
-function renderConvos() {
+var _activeSwipe = null;
+var _convoFilter = 'all';
+
+function renderConvos(filter) {
+  var f = filter || _convoFilter;
   var list = document.getElementById('convosList');
-  if (!state.convos.length) {
-    list.innerHTML = '<div class="convos-empty"><p>暂无对话</p></div>';
+  var items = state.convos.filter(function(c) {
+    return f === 'all' || c.fav;
+  });
+  if (!items.length) {
+    list.innerHTML = '<div class="convos-empty"><p>' + (f === 'fav' ? '暂无收藏' : '暂无对话') + '</p></div>';
     return;
   }
   var html = '';
-  state.convos.forEach(function(c) {
-    html += '<div class="convo-card" role="button" tabindex="0" aria-label="打开对话: ' + esc(c.title) + '" onclick="openConvo(\'' + c.id + '\')" onkeydown="if(event.key===\'Enter\')openConvo(\'' + c.id + '\')">' +
-      '<div class="convo-avatar"><i data-lucide="file-text"></i></div>' +
-      '<div class="convo-info">' +
-        '<div class="convo-row"><span class="convo-title">' + esc(c.title) + '</span><span class="convo-date">' + esc(c.date) + '</span></div>' +
-        '<div class="convo-preview">' + esc(c.preview) + '</div>' +
+  items.forEach(function(c) {
+    var favLabel = c.fav ? '取消收藏' : '收藏';
+    html += '<div class="convo-swipe" data-id="' + c.id + '">' +
+      '<div class="convo-actions">' +
+        '<button class="convo-action convo-action-fav" onclick="toggleFav(\'' + c.id + '\',event)" aria-label="' + favLabel + '">' +
+          '<i data-lucide="star"></i><span>' + favLabel + '</span></button>' +
+        '<button class="convo-action convo-action-del" onclick="askDeleteConvo(\'' + c.id + '\',event)" aria-label="删除">' +
+          '<i data-lucide="trash-2"></i><span>删除</span></button>' +
+      '</div>' +
+      '<div class="convo-card" role="button" tabindex="0" aria-label="打开对话: ' + esc(c.title) + '" onclick="onConvoTap(\'' + c.id + '\',this)" onkeydown="if(event.key===\'Enter\')openConvo(\'' + c.id + '\')">' +
+        '<div class="convo-avatar"><i data-lucide="file-text"></i></div>' +
+        '<div class="convo-info">' +
+          '<div class="convo-row"><span class="convo-title">' + esc(c.title) + '</span><span class="convo-date">' + esc(c.date) + '</span></div>' +
+          '<div class="convo-preview">' + esc(c.preview) + '</div>' +
+        '</div>' +
       '</div>' +
     '</div>';
   });
   list.innerHTML = html;
   refreshIcons(list);
+  initSwipeGestures();
 }
 
 function filterConvos(type, btn) {
   qsa('.tab-pill').forEach(function(t) { t.setAttribute('aria-selected', 'false'); });
   btn.setAttribute('aria-selected', 'true');
-  if (type === 'fav') {
-    document.getElementById('convosList').innerHTML = '<div class="convos-empty"><p>暂无收藏</p></div>';
-  } else {
-    renderConvos();
-  }
+  _convoFilter = type;
+  closeAllSwipes();
+  renderConvos(type);
 }
+
+var _longPressActive = false;
+function onConvoTap(id, cardEl) {
+  if (_longPressActive) { _longPressActive = false; return; }
+  if (cardEl.classList.contains('swiped')) {
+    closeAllSwipes();
+    return;
+  }
+  if (_activeSwipe) {
+    closeAllSwipes();
+    return;
+  }
+  openConvo(id);
+}
+
+function closeAllSwipes() {
+  qsa('.convo-card.swiped').forEach(function(el) { el.classList.remove('swiped'); });
+  _activeSwipe = null;
+}
+
+function openSwipe(cardEl) {
+  closeAllSwipes();
+  cardEl.classList.add('swiped');
+  _activeSwipe = cardEl;
+}
+
+function initSwipeGestures() {
+  qsa('.convo-swipe').forEach(function(wrap) {
+    var card = wrap.querySelector('.convo-card');
+    var startX = 0, startY = 0, dx = 0, isSwipe = false, longTimer = null, didLongPress = false;
+
+    card.addEventListener('touchstart', function(e) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      dx = 0; isSwipe = false; didLongPress = false;
+      longTimer = setTimeout(function() {
+        if (!isSwipe) { didLongPress = true; _longPressActive = true; openSwipe(card); navigator.vibrate && navigator.vibrate(10); }
+      }, 500);
+    }, { passive: true });
+
+    card.addEventListener('touchmove', function(e) {
+      var mx = e.touches[0].clientX - startX;
+      var my = e.touches[0].clientY - startY;
+      if (Math.abs(my) > Math.abs(mx) && Math.abs(my) > 10) { clearTimeout(longTimer); return; }
+      if (Math.abs(mx) > 10) { isSwipe = true; clearTimeout(longTimer); }
+      if (isSwipe) {
+        dx = mx;
+        var offset = card.classList.contains('swiped') ? -136 + dx : dx;
+        offset = Math.max(-136, Math.min(0, offset));
+        card.style.transition = 'none';
+        card.style.transform = 'translateX(' + offset + 'px)';
+      }
+    }, { passive: true });
+
+    card.addEventListener('touchend', function() {
+      clearTimeout(longTimer);
+      card.style.transition = '';
+      if (isSwipe) {
+        _longPressActive = true;
+        var wasSwiped = card.classList.contains('swiped');
+        if (wasSwiped) {
+          if (dx > 40) { card.classList.remove('swiped'); card.style.transform = ''; _activeSwipe = null; }
+          else { card.style.transform = ''; }
+        } else {
+          if (dx < -40) { openSwipe(card); card.style.transform = ''; }
+          else { card.style.transform = ''; }
+        }
+        setTimeout(function() { _longPressActive = false; }, 300);
+      }
+      if (didLongPress) { setTimeout(function() { _longPressActive = false; }, 300); }
+    }, { passive: true });
+
+    var mStartX = 0, mDx = 0, mIsSwipe = false, mDidLongPress = false;
+    card.addEventListener('mousedown', function(e) {
+      mStartX = e.clientX; mDx = 0; mIsSwipe = false; mDidLongPress = false;
+      longTimer = setTimeout(function() {
+        if (!mIsSwipe) { mDidLongPress = true; _longPressActive = true; openSwipe(card); }
+      }, 500);
+      var onMove = function(ev) {
+        var mx = ev.clientX - mStartX;
+        if (Math.abs(mx) > 8) { mIsSwipe = true; clearTimeout(longTimer); }
+        if (mIsSwipe) {
+          mDx = mx;
+          var offset = card.classList.contains('swiped') ? -136 + mDx : mDx;
+          offset = Math.max(-136, Math.min(0, offset));
+          card.style.transition = 'none';
+          card.style.transform = 'translateX(' + offset + 'px)';
+        }
+      };
+      var onUp = function() {
+        clearTimeout(longTimer);
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        card.style.transition = '';
+        if (mIsSwipe) {
+          _longPressActive = true;
+          var wasSwiped = card.classList.contains('swiped');
+          if (wasSwiped) {
+            if (mDx > 40) { card.classList.remove('swiped'); card.style.transform = ''; _activeSwipe = null; }
+            else { card.style.transform = ''; }
+          } else {
+            if (mDx < -40) { openSwipe(card); card.style.transform = ''; }
+            else { card.style.transform = ''; }
+          }
+          setTimeout(function() { _longPressActive = false; }, 300);
+        }
+        if (mDidLongPress) { setTimeout(function() { _longPressActive = false; }, 300); }
+      };
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+}
+
+/* ══════════ FAVORITE / DELETE ══════════ */
+function toggleFav(id, e) {
+  e && e.stopPropagation();
+  var c = state.convos.find(function(x) { return x.id === id; });
+  if (!c) return;
+  c.fav = !c.fav;
+  closeAllSwipes();
+  showToast(c.fav ? '已收藏' : '已取消收藏');
+  renderConvos();
+}
+
+var _deleteTarget = null;
+function askDeleteConvo(id, e) {
+  e && e.stopPropagation();
+  _deleteTarget = id;
+  document.getElementById('confirmDelete').classList.add('open');
+}
+function closeConfirm() {
+  document.getElementById('confirmDelete').classList.remove('open');
+  _deleteTarget = null;
+}
+function confirmDeleteConvo() {
+  if (!_deleteTarget) return;
+  state.convos = state.convos.filter(function(c) { return c.id !== _deleteTarget; });
+  closeConfirm();
+  closeAllSwipes();
+  showToast('已删除');
+  renderConvos();
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 1800);
+}
+
+document.addEventListener('touchstart', function(e) {
+  if (_activeSwipe && !e.target.closest('.convo-swipe[data-id]')) closeAllSwipes();
+}, { passive: true });
+document.addEventListener('click', function(e) {
+  if (_activeSwipe && !e.target.closest('.convo-swipe[data-id]') && !e.target.closest('.convo-action')) closeAllSwipes();
+});
 
 function openConvo(id) {
   state.activeConvo = state.convos.find(function(c) { return c.id === id; });
@@ -1130,11 +1368,15 @@ function buildDocCardHTML(doc) {
 var _overlayTrigger = null;
 function openOverlay(id) {
   _overlayTrigger = document.activeElement;
+  if (document.activeElement) document.activeElement.blur();
+  if (window.hideKb) window.hideKb();
   var ol = document.getElementById(id);
   ol.classList.add('open');
   ol.removeAttribute('inert');
-  var first = ol.querySelector('button:not([aria-hidden]),input:not([type=hidden]),[tabindex]:not([tabindex="-1"])');
-  if (first) setTimeout(function() { first.focus(); }, 60);
+  if (id !== 'ol-login-success') {
+    var first = ol.querySelector('button:not([aria-hidden]),input:not([type=hidden]),[tabindex]:not([tabindex="-1"])');
+    if (first) setTimeout(function() { first.focus(); }, 60);
+  }
   ol.addEventListener('keydown', _trapFocus);
 }
 function closeOverlay(id) {
@@ -1157,8 +1399,7 @@ function _trapFocus(e) {
 function openLoginPrompt() {
   if (state.user) {
     openOverlay('ol-login-success');
-    document.getElementById('successName').textContent = state.user.name || 'Melody';
-    setTimeout(launchConfetti, 350);
+    setTimeout(launchBalloonAnimation, 350);
   } else {
     openOverlay('ol-login-prompt');
   }
@@ -1211,8 +1452,9 @@ function handleLogin(e) {
     state.user = { name: 'Melody', email: email.value.trim() };
     btn.disabled = false;
     btn.textContent = '登录';
-    closeOverlay('ol-login-form');
-    setTimeout(function() { openOverlay('ol-login-success'); setTimeout(launchConfetti, 350); }, 200);
+    openOverlay('ol-login-success');
+    setTimeout(function() { closeOverlay('ol-login-form'); }, 50);
+    setTimeout(launchBalloonAnimation, 500);
   }, 800);
 }
 
@@ -1242,46 +1484,62 @@ function togglePwd() {
 
 function closeLoginSuccess() {
   closeOverlay('ol-login-success');
-  _stopConfetti();
+  resetBalloonScene();
 }
 
-var _confettiTimer = null;
-function launchConfetti() {
-  _stopConfetti();
-  var box = document.getElementById('confettiBox');
-  if (!box) return;
-  box.innerHTML = '';
-  var colors = [
-    '#4AA460','#4CAF50','#FFD700','#FF6B6B','#74b9ff',
-    '#fd79a8','#fdcb6e','#e17055','#00cec9','#a29bfe',
-    '#ff7675','#55efc4','#ffeaa7','#81ecec'
-  ];
-  var total = 60;
-  var html = '';
-  for (var i = 0; i < total; i++) {
-    var c = colors[i % colors.length];
-    var x = (Math.random() * 100).toFixed(1);
-    var w = (5 + Math.random() * 7).toFixed(1);
-    var h = (8 + Math.random() * 12).toFixed(1);
-    var delay = (Math.random() * 1.8).toFixed(2);
-    var dur = (2.5 + Math.random() * 2.5).toFixed(2);
-    var drift = ((Math.random() - 0.5) * 100).toFixed(1);
-    var rot = ((Math.random() - 0.5) * 720).toFixed(0);
-    var shape = Math.random();
-    var br = shape > 0.6 ? '50%' : shape > 0.3 ? '2px' : '1px 6px';
-    html += '<div class="cft" style="left:' + x + '%;width:' + w + 'px;height:' + h + 'px;'
-      + 'background:' + c + ';border-radius:' + br + ';'
-      + 'animation-delay:' + delay + 's;animation-duration:' + dur + 's;'
-      + '--cft-drift:' + drift + 'px;--cft-rot:' + rot + 'deg"></div>';
+var _balloonTimers = [];
+function resetBalloonScene() {
+  _balloonTimers.forEach(clearTimeout);
+  _balloonTimers = [];
+  var wrap = document.getElementById('balloonWrap');
+  var hello = document.getElementById('balloonHello');
+  var sub = document.getElementById('balloonSubtitle');
+  if (wrap) {
+    wrap.className = 'balloon-wrap';
+    wrap.style.cssText = '';
+    wrap.style.display = '';
   }
-  box.innerHTML = html;
-  _confettiTimer = setTimeout(function() { box.innerHTML = ''; }, 7000);
+  if (hello) {
+    hello.className = 'balloon-hello';
+    hello.style.cssText = '';
+  }
+  if (sub) {
+    sub.className = 'balloon-subtitle';
+    sub.style.cssText = '';
+  }
 }
 
-function _stopConfetti() {
-  if (_confettiTimer) { clearTimeout(_confettiTimer); _confettiTimer = null; }
-  var box = document.getElementById('confettiBox');
-  if (box) box.innerHTML = '';
+function launchBalloonAnimation() {
+  resetBalloonScene();
+  var wrap = document.getElementById('balloonWrap');
+  var hello = document.getElementById('balloonHello');
+  var sub = document.getElementById('balloonSubtitle');
+  if (!wrap || !hello || !sub) return;
+
+  void wrap.offsetWidth;
+
+  requestAnimationFrame(function() {
+    wrap.classList.add('phase-fly');
+    hello.classList.add('phase-fly');
+  });
+
+  _balloonTimers.push(setTimeout(function() {
+    wrap.classList.add('phase-float');
+  }, 1500));
+
+  _balloonTimers.push(setTimeout(function() {
+    wrap.classList.remove('phase-float');
+    wrap.classList.add('phase-away');
+    hello.classList.add('phase-settle');
+  }, 3300));
+
+  _balloonTimers.push(setTimeout(function() {
+    wrap.style.display = 'none';
+  }, 4400));
+
+  _balloonTimers.push(setTimeout(function() {
+    sub.classList.add('phase-show');
+  }, 4600));
 }
 
 function handleLogout() {
@@ -1351,6 +1609,7 @@ document.addEventListener('keydown', function(e) {
       p.style.transform = '';
     });
   }
+  window.hideKb = hideKb;
 
   function insertChar(ch) {
     if (!_activeInput) return;

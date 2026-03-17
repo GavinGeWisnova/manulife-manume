@@ -45,6 +45,7 @@ args:
 | 市场动态 | 动态/新闻/今日/资讯/行业 | 最新简报 | [market-updates.md](reference/market-updates.md) |
 | 销售流程 | 流程/步骤/怎么做/FNA/签单/售后 | 标准SOP六阶段 | [宏利标准销售流程](reference/宏利保险标准销售与服务流程.md) |
 | 产品矩阵 | 产品/有什么/推荐/匹配/VHIS/年金/TVC | 分类产品速查表 | [宏利产品矩阵](reference/宏利香港产品矩阵.md) + [products-db.md](reference/products-db.md) |
+| 储蓄险对比 | 宏挚传承/隽富/Genesis/储蓄/分红/IRR | 三产品对比报告 | [三款储蓄险对比分析报告](reference/三款储蓄险对比分析报告.md) |
 
 ## 2026 年香港保险公司综合实力排名（速查）
 

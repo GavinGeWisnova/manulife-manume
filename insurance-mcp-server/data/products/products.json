@@ -1,0 +1,181 @@
+{
+  "last_updated": "2026-03-15",
+  "products": [
+    {
+      "id": "manulife_genesis",
+      "company": "宏利 Manulife",
+      "name_zh": "宏挚传承保障计划",
+      "name_en": "Genesis",
+      "category": "储蓄分红险",
+      "market": ["香港", "澳门"],
+      "currency_options": ["USD", "HKD", "CNY", "GBP", "CAD", "AUD", "SGD"],
+      "payment_terms": [2, 5],
+      "min_premium_usd": 4000,
+      "features": [
+        "无限次更换受保人",
+        "保单分拆（开枝散叶）",
+        "7种货币灵活转换",
+        "红利锁定选项",
+        "身故赔偿额外保障"
+      ],
+      "ten_life_score": 8.6,
+      "irr_data": {
+        "payment_term_5yr": {
+          "annual_premium_usd": 50000,
+          "total_premium_usd": 250000,
+          "guaranteed_breakeven_year": 18,
+          "expected_breakeven_year": 6,
+          "irr_by_year": {
+            "10": {"guaranteed": 0.002, "expected": 0.0429},
+            "15": {"guaranteed": 0.003, "expected": 0.0530},
+            "20": {"guaranteed": 0.004, "expected": 0.0600},
+            "25": {"guaranteed": 0.005, "expected": 0.0600},
+            "30": {"guaranteed": 0.006, "expected": 0.0606},
+            "40": {"guaranteed": 0.007, "expected": 0.0700},
+            "50": {"guaranteed": 0.007, "expected": 0.0720}
+          },
+          "cash_value_by_year": {
+            "5": {"guaranteed": 210000, "expected": 238972},
+            "10": {"guaranteed": 221579, "expected": 350713},
+            "15": {"guaranteed": 243578, "expected": 489141},
+            "20": {"guaranteed": 268630, "expected": 716000},
+            "25": {"guaranteed": 280000, "expected": 1022500},
+            "30": {"guaranteed": 303939, "expected": 1302500},
+            "40": {"guaranteed": 330000, "expected": 3285000},
+            "50": {"guaranteed": 360000, "expected": 7070000}
+          }
+        },
+        "payment_term_2yr": {
+          "annual_premium_usd": 125000,
+          "total_premium_usd": 250000,
+          "guaranteed_breakeven_year": 17,
+          "expected_breakeven_year": 5
+        }
+      }
+    },
+    {
+      "id": "manulife_genesis_centurion",
+      "company": "宏利 Manulife",
+      "name_zh": "宏挚家传承保险计划",
+      "name_en": "Genesis Centurion",
+      "category": "储蓄分红险",
+      "market": ["香港", "澳门"],
+      "currency_options": ["USD", "HKD", "CNY", "GBP", "CAD", "AUD", "SGD"],
+      "payment_terms": [2, 5],
+      "min_premium_usd": 4000,
+      "features": [
+        "无限次更换受保人",
+        "保单分拆（开枝散叶）",
+        "7种货币灵活转换",
+        "红利锁定选项",
+        "免费信托/税务咨询服务",
+        "最高保证收益"
+      ],
+      "ten_life_score": 9.6,
+      "irr_data": {
+        "payment_term_5yr": {
+          "annual_premium_usd": 50000,
+          "total_premium_usd": 250000,
+          "guaranteed_breakeven_year": 16,
+          "expected_breakeven_year": 6,
+          "irr_by_year": {
+            "10": {"guaranteed": 0.003, "expected": 0.0400},
+            "15": {"guaranteed": 0.004, "expected": 0.0500},
+            "20": {"guaranteed": 0.005, "expected": 0.0550},
+            "25": {"guaranteed": 0.005, "expected": 0.0580},
+            "30": {"guaranteed": 0.006, "expected": 0.0630},
+            "40": {"guaranteed": 0.006, "expected": 0.0650},
+            "50": {"guaranteed": 0.007, "expected": 0.0660}
+          },
+          "cash_value_by_year": {
+            "5": {"guaranteed": 215000, "expected": 238972},
+            "10": {"guaranteed": 230709, "expected": 342143},
+            "15": {"guaranteed": 253270, "expected": 472427},
+            "20": {"guaranteed": 273489, "expected": 657500},
+            "25": {"guaranteed": 285000, "expected": 957500},
+            "30": {"guaranteed": 295596, "expected": 1387500},
+            "40": {"guaranteed": 320000, "expected": 2747500},
+            "50": {"guaranteed": 350000, "expected": 5395000}
+          }
+        }
+      }
+    },
+    {
+      "id": "prudential_egc",
+      "company": "保诚 Prudential",
+      "name_zh": "隽富多元货币计划",
+      "name_en": "Evergreen Wealth Multi-Currency Plan (EGC)",
+      "category": "储蓄分红险",
+      "market": ["香港"],
+      "currency_options": ["USD", "HKD", "CNY", "GBP", "CAD", "AUD"],
+      "payment_terms": [2, 5, 10],
+      "min_premium_usd": 2000,
+      "features": [
+        "无限次更换受保人",
+        "保单分拆",
+        "6种货币转换",
+        "红利锁定选项"
+      ],
+      "ten_life_score": 8.7,
+      "irr_data": {
+        "payment_term_5yr": {
+          "annual_premium_usd": 50000,
+          "total_premium_usd": 250000,
+          "guaranteed_breakeven_year": 19,
+          "expected_breakeven_year": 8,
+          "irr_by_year": {
+            "10": {"guaranteed": 0.001, "expected": 0.0380},
+            "15": {"guaranteed": 0.002, "expected": 0.0490},
+            "20": {"guaranteed": 0.002, "expected": 0.0560},
+            "25": {"guaranteed": 0.003, "expected": 0.0620},
+            "30": {"guaranteed": 0.005, "expected": 0.0670},
+            "40": {"guaranteed": 0.006, "expected": 0.0710},
+            "50": {"guaranteed": 0.006, "expected": 0.0720}
+          },
+          "cash_value_by_year": {
+            "5": {"guaranteed": 200000, "expected": 235394},
+            "10": {"guaranteed": 212778, "expected": 336330},
+            "15": {"guaranteed": 234235, "expected": 460404},
+            "20": {"guaranteed": 259156, "expected": 667500},
+            "25": {"guaranteed": 270000, "expected": 1000000},
+            "30": {"guaranteed": 287475, "expected": 1542500},
+            "40": {"guaranteed": 310000, "expected": 3405000},
+            "50": {"guaranteed": 340000, "expected": 7070000}
+          }
+        }
+      }
+    },
+    {
+      "id": "aia_everest",
+      "company": "友邦 AIA",
+      "name_zh": "盈御多元货币计划3",
+      "name_en": "AIA Everest Multi-Currency Plan 3",
+      "category": "储蓄分红险",
+      "market": ["香港"],
+      "currency_options": ["USD", "HKD", "CNY", "GBP", "CAD", "AUD"],
+      "payment_terms": [2, 5, 10],
+      "min_premium_usd": 2000,
+      "features": [
+        "无限次更换受保人",
+        "保单分拆",
+        "6种货币转换",
+        "红利锁定选项"
+      ],
+      "ten_life_score": 8.5,
+      "irr_data": {
+        "payment_term_5yr": {
+          "annual_premium_usd": 50000,
+          "total_premium_usd": 250000,
+          "guaranteed_breakeven_year": 20,
+          "expected_breakeven_year": 8,
+          "irr_by_year": {
+            "10": {"guaranteed": 0.001, "expected": 0.0370},
+            "20": {"guaranteed": 0.002, "expected": 0.0540},
+            "30": {"guaranteed": 0.004, "expected": 0.0650},
+            "50": {"guaranteed": 0.006, "expected": 0.0700}
+          }
+        }
+      }
+    }
+  ]
+}

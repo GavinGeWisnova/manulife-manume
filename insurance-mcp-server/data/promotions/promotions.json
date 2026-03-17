@@ -1,0 +1,85 @@
+{
+  "last_updated": "2026-03-15",
+  "promotions": [
+    {
+      "company": "宏利 Manulife",
+      "applicable_products": ["manulife_genesis", "manulife_genesis_centurion"],
+      "promo_period": {"start": "2026-01-01", "end": "2026-03-31"},
+      "promo_name": "2026年Q1储蓄及退休保险计划限时优惠",
+      "discount_rules": {
+        "payment_term_5yr": {
+          "year_1_discount_rate": 0.08,
+          "year_2_discount_rate": 0.09,
+          "year_3_discount_rate": 0,
+          "year_4_discount_rate": 0,
+          "year_5_discount_rate": 0,
+          "notes": "首年8%折扣 + 次年9%折扣，适用于年度化保费≥USD 2,000"
+        },
+        "payment_term_2yr": {
+          "year_1_discount_rate": 0.02,
+          "year_2_discount_rate": 0,
+          "notes": "首年2%折扣"
+        }
+      },
+      "advance_premium_interest": {
+        "payment_term_5yr": {
+          "interest_rate": 0.04,
+          "combo_bonus_rate": 0.005,
+          "max_rate_with_combo": 0.045,
+          "interest_type": "compound",
+          "duration_years": 4,
+          "notes": "预缴后4年保费，享每年4.0%复利保证利息（组合投保可达4.5%/5.0%）"
+        },
+        "payment_term_2yr": {
+          "interest_rate": 0.10,
+          "interest_type": "simple",
+          "duration_years": 1,
+          "notes": "预缴第2年保费，享10%保证利息"
+        }
+      }
+    },
+    {
+      "company": "保诚 Prudential",
+      "applicable_products": ["prudential_egc"],
+      "promo_period": {"start": "2026-01-01", "end": "2026-03-31"},
+      "promo_name": "2026年Q1保诚储蓄计划优惠",
+      "discount_rules": {
+        "payment_term_5yr": {
+          "cashback_rate": 0.15,
+          "cashback_basis": "first_year_premium",
+          "notes": "约15%首年保费回赠（隽富非主推产品，优惠力度较小）"
+        }
+      },
+      "advance_premium_interest": {
+        "payment_term_5yr": {
+          "interest_rate": 0.045,
+          "interest_type": "compound",
+          "duration_years": 4,
+          "notes": "预缴后4年保费，享每年4.5%复利保证利息"
+        }
+      },
+      "special_notes": "保诚2026年Q1主推产品为「信守明天多元货币计划」(最高29%回赠)，隽富优惠力度相对较小"
+    },
+    {
+      "company": "友邦 AIA",
+      "applicable_products": ["aia_everest"],
+      "promo_period": {"start": "2026-01-01", "end": "2026-03-31"},
+      "promo_name": "2026年Q1友邦储蓄计划优惠",
+      "discount_rules": {
+        "payment_term_5yr": {
+          "cashback_rate": 0.18,
+          "cashback_basis": "first_year_premium",
+          "notes": "约18%首年保费回赠"
+        }
+      },
+      "advance_premium_interest": {
+        "payment_term_5yr": {
+          "interest_rate": 0.04,
+          "interest_type": "compound",
+          "duration_years": 4,
+          "notes": "预缴后4年保费，享每年4.0%复利保证利息"
+        }
+      }
+    }
+  ]
+}
